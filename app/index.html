@@ -714,6 +714,26 @@ function promptDlg(title, sub, placeholder, value){
   });
 }
 
+/* ---------- star on GitHub + creator credit ---------- */
+const REPO_URL = 'https://github.com/walidhosaain/liquiddrive';
+const INSTA_URL = 'https://www.instagram.com/phobifez';
+function openUrl(u){ try { window.open(u, '_blank'); } catch(e){ location.href = u; } }
+function showStarDialog(){
+  showDialog({
+    title: 'Star LiquidDrive on GitHub',
+    sub: 'LiquidDrive is free and open source. If you like it, please star the repo — it helps others find it.',
+    actions: [
+      { label:'Later', cls:'btn-surface', onClick: c => c() },
+      { label:'★ Star on GitHub', cls:'btn-blue', onClick: c => { c(); openUrl(REPO_URL); } },
+    ],
+  });
+}
+function maybeShowStarDialog(){
+  if (store.get('ld_star_prompted', false)) return;
+  store.set('ld_star_prompted', true);
+  setTimeout(showStarDialog, 600);
+}
+
 /* ---------- action sheet ---------- */
 function showSheet(title, items){
   const root = $('#sheet-root');
@@ -871,6 +891,7 @@ async function afterLogin(){
   }
   saveSession();
   enterMain();
+  maybeShowStarDialog();
 }
 
 async function findOrCreateChannel(){
@@ -1589,13 +1610,24 @@ function renderSettings(){
     '<button class="btn btn-liquid btn-sm pressable" id="btn-clear-index" style="color:#dc2626">Clear</button></div>' +
     '</div></div>';
 
+  h += '<div class="set-group"><div class="set-title">Support</div><div class="set-card surface">' +
+    '<div class="set-row"><div class="s-ic t-file">' + icon('star', 20) + '</div>' +
+    '<div class="s-body"><div class="s-name">Star on GitHub</div><div class="s-sub">LiquidDrive is free and open source. Starring the repo helps others find it.</div></div>' +
+    '<button class="btn btn-liquid btn-sm pressable" id="btn-star" style="color:var(--ink)">Star</button></div>' +
+    '</div></div>';
+
   h += '<div class="set-group"><div class="set-title">About</div><div class="set-card surface">' +
     '<div class="set-row"><div class="s-ic t-image">' + icon('info', 20) + '</div>' +
-    '<div class="s-body"><div class="s-name">LiquidDrive 1.0</div><div class="s-sub">Telegram cloud drive with Liquid Glass. Built from scratch with gramjs (MTProto). Not affiliated with Telegram FZ-LLC.</div></div></div>' +
+    '<div class="s-body"><div class="s-name">LiquidDrive 1.1</div><div class="s-sub">Telegram cloud drive with Liquid Glass. Built from scratch with gramjs (MTProto). Not affiliated with Telegram FZ-LLC.</div></div></div>' +
+    '<div class="set-row"><div class="s-ic t-file">' + icon('globe', 20) + '</div>' +
+    '<div class="s-body"><div class="s-name">Created by Walid Hossain</div><div class="s-sub">Follow on Instagram: @phobifez</div></div>' +
+    '<button class="btn btn-liquid btn-sm pressable" id="btn-insta" style="color:var(--ink)">Instagram</button></div>' +
     '</div></div>';
 
   v.innerHTML = h;
   $('#btn-logout', v).addEventListener('click', logout);
+  $('#btn-star', v).addEventListener('click', () => openUrl(REPO_URL));
+  $('#btn-insta', v).addEventListener('click', () => openUrl(INSTA_URL));
   $('#toggle-pin', v).addEventListener('click', async () => {
     if (S.settings.pin) {
       const ok = await confirmDlg('Turn off app lock?', 'Anyone opening the app will no longer need a PIN.', 'Turn off');

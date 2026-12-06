@@ -84,7 +84,7 @@ public final class AxmlWriter {
 
     /**
      * Builds the binary manifest for the given package and app label.
-     * versionCode is always 1, versionName always "1.0".
+     * versionCode is always 2, versionName always "1.1".
      */
     public static byte[] build(String packageName, String appLabel) throws IOException {
         if (packageName == null || packageName.isEmpty()) throw new IllegalArgumentException("packageName");
@@ -92,8 +92,8 @@ public final class AxmlWriter {
 
         // ---- element tree (line numbers copied from the template) ----
         Elem manifest = new Elem("manifest", 2)
-                .attr(ANDROID_NS, "versionCode", null, TYPE_INT_DEC, 1)
-                .attr(ANDROID_NS, "versionName", "1.0", TYPE_STRING, -1)
+                .attr(ANDROID_NS, "versionCode", null, TYPE_INT_DEC, 2)
+                .attr(ANDROID_NS, "versionName", "1.1", TYPE_STRING, -1)
                 .attr(ANDROID_NS, "compileSdkVersion", null, TYPE_INT_DEC, 34)
                 .attr(ANDROID_NS, "compileSdkVersionCodename", "14", TYPE_STRING, -1)
                 .attr(null, "package", packageName, TYPE_STRING, -1)
@@ -133,7 +133,7 @@ public final class AxmlWriter {
             "minSdkVersion", "versionCode", "versionName", "targetSdkVersion",
             "allowBackup", "usesCleartextTraffic", "compileSdkVersion",
             "compileSdkVersionCodename",
-            ACTIVITY_FQCN, "1.0", "14",
+            ACTIVITY_FQCN, "1.1", "14",
             "action", "activity", "android",
             "android.intent.action.MAIN", "android.intent.category.LAUNCHER",
             "android.permission.INTERNET", "application", "category",

@@ -7,7 +7,7 @@ import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.HexFormat;
 
 /**
- * Builds the LiquidDrive APK (com.liquiddrive.app, "LiquidDrive", v1.0)
+ * Builds the LiquidDrive APK (com.liquiddrive.app, "LiquidDrive", v1.1)
  * from ~/workspace/liquiddrive/app/index.html using the offline core.
  * The signer identity is persisted under build/signer/ so future
  * versions keep the same certificate and install as updates.
