@@ -1,0 +1,8 @@
+# Signing identity — never commit the private key
+build/signer/
+# Generated build output
+build/classes/
+build/template/
+# Logs and OS files
+*.log
+.DS_Store
